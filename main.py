@@ -13,7 +13,7 @@ GROUP_VIP_ID = int(os.getenv("GROUP_VIP_ID", "-1002176820843"))
 CLABE = "014470140190434923"
 BENEFICIARIO = "Michelle Heras"
 BANCO = "Santander"
-【entity-OXXO¦canonical_name=OXXO】 = "4915669550533218"
+TARJETA DEPOSITO OXXO = "4915669550533218"
 DATA_FILE = "vip_data.json"
 
 def load_data():
