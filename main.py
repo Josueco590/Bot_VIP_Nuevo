@@ -878,7 +878,8 @@ def main():
         .post_shutdown(stop_subscription_expiration_monitor)
         .build()
     )
-    app.add_handler(BusinessConnectionHandler(handle_business_connection))
+    if BusinessConnectionHandler is not None:
+    app.add_Handler(BusinessConnectionHandler(handler_business_connection))
     app.add_handler(CommandHandler("historial", handle_historial))
     app.add_handler(CommandHandler("agregar", handle_agregar))
     app.add_handler(CommandHandler("ver", handle_ver))
