@@ -276,19 +276,18 @@ Beneficiario: Michelle Heras
 Concepto: Tu nombre de usuario de Telegram
 Precio: $200 pesos México
 
-• Pago en efectivo OXXO 🇲🇽
+• Pago en efectivo 【entity-OXXO¦canonical_name=OXXO】 🇲🇽
 Número de tarjeta: 4915669550533218
 Precio: $200 pesos México
 
-
 💵 MÉTODOS DE PAGO USA:
 
-• Remitly:
-Escribe la palabra Remitly y Mich Ivy te dará los datos de pago personalmente.
+• 【entity-Remitly¦canonical_name=Remitly】:
+Escribe la palabra 【entity-Remitly¦canonical_name=Remitly】 y Mich Ivy te dará los datos de pago personalmente.
 Precio Grupo VIP: $15 dólares USA
 Precio Tangas: $130 dólares USA
 
-• PayPal + Comisión:
+• 【entity-PayPal¦canonical_name=PayPal】 + Comisión:
 https://www.paypal.me/soyandiwin
 Precio Grupo VIP: $17 dólares USA (precio final con comisión incluida)
 Precio Tangas: $140 dólares USA (precio final con comisión y envío incluidos)
@@ -298,8 +297,8 @@ MSG_YAPAGUE_VIP_1 = "¡Recibido! 💖 En breve serás agregado al Grupo VIP. Tie
 MSG_YAPAGUE_VIP_2 = "Soy un asistente virtual, ya recibí tu comprobante 🙏 Por favor ten paciencia, Mich Ivy te agregará al Grupo VIP personalmente. Tiempo de espera aproximado 1 hora."
 MSG_YAPAGUE_TANGA_1 = "¡Recibido! 💖 En breve Mich Ivy te pedirá la información para enviar tu tanga a tu domicilio o para que la recojas en una paquetería en tu localidad. Tiempo de espera aproximado 1 hora."
 MSG_YAPAGUE_TANGA_2 = "Soy un asistente virtual, ya recibí tu comprobante de tu tanga 🙏 Por favor ten paciencia, Mich Ivy se pondrá en contacto personalmente contigo para hacer tu guía de envío. Tiempo de espera aproximado 1 hora."
-MSG_REMITLY_1 = "Hola amor 💖 En breve Mich Ivy te proporcionará la información de pago por Remitly personalmente 🙏 Tiempo de espera aproximado 1 hora"
-MSG_REMITLY_2 = "Soy un asistente virtual, ya recibí tu solicitud de pago por Remitly 🙏 Por favor ten paciencia, Mich Ivy te enviará el link de pago actualizado personalmente en breve. Tiempo de espera aproximado 1 hora"
+MSG_REMITLY_1 = "Hola amor 💖 En breve Mich Ivy te proporcionará la información de pago por 【entity-Remitly¦canonical_name=Remitly】 personalmente 🙏 Tiempo de espera aproximado 1 hora"
+MSG_REMITLY_2 = "Soy un asistente virtual, ya recibí tu solicitud de pago por 【entity-Remitly¦canonical_name=Remitly】 🙏 Por favor ten paciencia, Mich Ivy te enviará el link de pago actualizado personalmente en breve. Tiempo de espera aproximado 1 hora"
 MSG_CONFIANZA = """Entiendo tu desconfianza amor 💖 Soy Mich Ivy, llevo más de 2 años con mi Grupo VIP y tengo cientos de clientes.
 
 El proceso es 100% seguro:
@@ -311,7 +310,7 @@ El proceso es 100% seguro:
 MSG_RENOVACION = """Hola amor 💖
 
 La renovación del Grupo VIP es el mismo precio: $200 pesos México / $15 dólares USA mensual
-PayPal + Comisión: $17 dólares USA (ya con comisión incluida, precio final)
+【entity-PayPal¦canonical_name=PayPal】 + Comisión: $17 dólares USA (ya con comisión incluida, precio final)
 
 👉 Escribe la palabra "Pagar" para ver los métodos de pago y renovar hoy mismo"""
 MSG_QUEJA_1 = "Soy un asistente virtual, ya recibí tu comprobante amor 🙏 Mich Ivy está verificando los pagos, a veces tarda un poco más por la fila de pagos, pero sí te agregará personalmente al Grupo VIP, por favor ten paciencia 💖 Tiempo aproximado 1 hora"
@@ -346,16 +345,23 @@ KW_PRUEBA = ["prueba gratis","muestra gratis","me mandas prueba"]
 variantes_vip_info = ["vip","vips","viip","vipp","vippp","v i p","el vip","lo vip","del vip","pack vip","grupo vip","acceso vip","quiero vip","quiero ser vip","ser vip","entrar vip","info vip","vip info","contenido","contenidos","contenido vip","contenido exclusivo","contenido completo","contenido privado","q contenido","que contenido","que trae","que tiene","que incluye","que incluye el vip","que trae el vip","info","informacion","informasion","informes","me das info","dame info","mas info","me das informacion","dame informacion"]
 async def handle_business_connection(update: Update, context: ContextTypes.DEFAULT_TYPE):
     print(f"Business connection: {update.business_connection}")
+    if update.business_connection:
+        print(f"BUSINESS CONNECTION ACTIVA: id={update.business_connection.id} can_reply={update.business_connection.can_reply} is_enabled={update.business_connection.is_enabled}")
 async def handle_business_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    print(f"=== BUSINESS MSG RECIBIDO ===")
     msg = update.business_message
     if not msg:
+        print("=== NO HAY business_message ===")
         return
-    if msg.from_user.is_bot:
+    print(f"=== TEXTO: {msg.text or msg.caption} DE: {msg.from_user.id if msg.from_user else '?'} CHAT: {msg.chat.id} BCONN: {msg.business_connection_id} ===")
+    if msg.from_user and msg.from_user.is_bot:
+        print(f"=== IGNORADO: es bot ===")
         return
-    if str(msg.from_user.id) == str(ADMIN_ID):
+    if msg.from_user and str(msg.from_user.id) == str(ADMIN_ID):
+        print(f"=== IGNORADO: es la admin misma ===")
         return
     try:
-        if msg.from_user.id == context.bot.id:
+        if msg.from_user and msg.from_user.id == context.bot.id:
             return
     except:
         pass
@@ -384,15 +390,26 @@ async def handle_business_message(update: Update, context: ContextTypes.DEFAULT_
     async def reply_bot(t):
         try:
             await context.bot.send_message(chat_id=chat_id, text=t, business_connection_id=b_conn_id)
-        except:
-            await context.bot.send_message(chat_id=chat_id, text=t, business_connection_id=b_conn_id)
+            print(f"=== REPLY OK con bconn a {chat_id} ===")
+        except Exception as e1:
+            print(f"=== REPLY FALLO con bconn: {e1} - reintentando sin bconn ===")
+            try:
+                await context.bot.send_message(chat_id=chat_id, text=t)
+                print(f"=== REPLY OK sin bconn ===")
+            except Exception as e2:
+                print(f"=== REPLY FALLO TOTAL: {e2} ===")
+                await context.bot.send_message(chat_id=ADMIN_ID, text=f"⚠️ No pude contestarle a {full_name} ID {user_id}: {e2}\nTexto: {t[:200]}")
         append_conversation_message(user_id, full_name, username, t, "bot")
         if "MÉTODOS DE PAGO" in t:
             try:
                 azul = ("🔹 <b>CLABE para copiar con 1 toque:</b>\n" "<code>014470140190434923</code>\n\n" "🔹 <b>Tarjeta OXXO para copiar:</b>\n" "<code>4915669550533218</code>")
                 await context.bot.send_message(chat_id=chat_id, text=azul, business_connection_id=b_conn_id, parse_mode="HTML")
             except Exception as e:
-                print(f"Error enviando azul: {e}")
+                print(f"Error enviando azul con bconn: {e}")
+                try:
+                    await context.bot.send_message(chat_id=chat_id, text=azul, parse_mode="HTML")
+                except Exception as e2:
+                    print(f"Error enviando azul sin bconn: {e2}")
     async def notify_admin(admin_text, forward_photo=False):
         try:
             contact_link = build_admin_contact_link(user_id, full_name)
@@ -664,7 +681,7 @@ def main():
     app.add_handler(CommandHandler("ver", handle_ver))
     app.add_handler(CommandHandler("quitar", handle_quitar))
     print("Bot VIP Asistente con HISTORIAL, VENCIMIENTOS y ANTI-BUCLE iniciado")
-    app.run_polling()
+    app.run_polling(allowed_updates=Update.ALL_TYPES, drop_pending_updates=False)
 if __name__ == "__main__":
     import asyncio
     asyncio.set_event_loop(asyncio.new_event_loop())
