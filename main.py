@@ -9,7 +9,12 @@ from datetime import datetime, timedelta
 from html import escape as html_escape
 from zoneinfo import ZoneInfo
 from telegram import Update
-from telegram.ext import Application, MessageHandler, filters, ContextTypes, BusinessConnectionHandler, CommandHandler
+from telegram.ext import Application, MessageHandler, filters, ContextTypes, CommandHandler
+try:
+    from telegram.ext import BusinessConnectionHandler, BusinessMessageHandler
+except ImportError:
+    BusinessConnectionHandler = None 
+    BusinessMessageHandler = None
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 
